@@ -25,6 +25,11 @@ test('the six-stage clone-to-value reference workflow completes against the live
   await expect(page.getByRole('region', { name: 'Revoke session result' })).toContainText('REVOKED_SESSION');
   await expect(page.getByRole('region', { name: 'Outage and expired policy result' })).toContainText('Active authority retained');
 
+  if (process.env.PBE_CAPTURE_DIR) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.screenshot({ path: `${process.env.PBE_CAPTURE_DIR}/policyhelix-reference.png`, fullPage: true, animations: 'disabled' });
+  }
+
   // The durable bundle is read back from local storage after a fresh page load.
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Complete the six-stage local workflow.' })).toBeVisible();
